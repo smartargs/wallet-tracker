@@ -1,0 +1,57 @@
+# supabase/config.toml — local-development configuration.
+# Reference: https://supabase.com/docs/guides/local-development/cli/config
+
+project_id = "wallet-tracker"
+
+[api]
+enabled = true
+port = 54321
+# `private` must be exposed locally so edge functions can call
+# .schema('private') through PostgREST (poll_state watermarks).
+schemas = ["public", "graphql_public", "private"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173"]
+
+[edge_runtime]
+enabled = true
+policy = "oneshot"
+inspector_port = 8083
+
+[analytics]
+enabled = false
+
+# ── Edge Functions ─────────────────────────────────────────────
+# poll-watchlists is pg_cron-invoked: pg_net passes our own service-role
+# bearer, so verify_jwt stays true and requireServiceRole() re-checks the
+# role claim inside the function.
+
+[functions.poll-watchlists]
+verify_jwt = true

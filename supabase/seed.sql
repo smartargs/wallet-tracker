@@ -1,0 +1,3 @@
+-- Local-development seed. Production reference data (famous labels, pinned
+-- tokens) lives in migrations so every environment gets it; this file is for
+-- dev-only conveniences (test users, sample watchlists) as they become useful.

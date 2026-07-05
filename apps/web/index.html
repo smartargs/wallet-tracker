@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:* https://*.neo.coz.io https://rpc10.n3.nspcc.ru:10331 https://dora.coz.io https://api.coingecko.com https://neo-api.b-cdn.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Follow the money on Neo N3 — trace transfers across wallets, label addresses, watch wallets and get alerts."
+    />
+    <title>Wallet Tracker — follow the money on Neo N3</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wallet Tracker" />
+    <meta property="og:title" content="Wallet Tracker — follow the money on Neo N3" />
+    <meta
+      property="og:description"
+      content="Follow the money on Neo N3 — trace transfers across wallets, label addresses, watch wallets and get alerts."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0e1116;
+      }
+      #initial-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #0e1116;
+        color: #e6e9ee;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        z-index: 1;
+      }
+      #initial-splash .mark {
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      #initial-splash .mark .accent {
+        color: #35c07d;
+      }
+      #initial-splash .sub {
+        font-size: 13px;
+        color: #8b93a1;
+        letter-spacing: 0.02em;
+      }
+      #initial-splash .bar {
+        position: relative;
+        width: 120px;
+        height: 2px;
+        margin-top: 6px;
+        background: #1c222c;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      #initial-splash .bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, #35c07d, transparent);
+        transform: translateX(-100%);
+        animation: splash-slide 1.4s ease-in-out infinite;
+      }
+      @keyframes splash-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="initial-splash">
+        <div class="mark">Wallet<span class="accent">Tracker</span></div>
+        <div class="sub">follow the money on Neo N3</div>
+        <div class="bar" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
